@@ -94,6 +94,19 @@ class BSTMap:
     #     pass
     # ---------------------------------------------------------
 
+    def height(self):
+        """Return the height of the BST in edges (-1 if empty).
+
+        Computed recursively from the child links.
+        """
+        return self._height_recursive(self._root)
+
+    def _height_recursive(self, node):
+        if node is None:
+            return -1
+        return 1 + max(self._height_recursive(node.left),
+                       self._height_recursive(node.right))
+
 
 
 # ---------------------------------------------------------
@@ -247,7 +260,6 @@ class AVLTreeMap:
     #     pass
     # ---------------------------------------------------------
 
-  
     def height(self):
         """Return the height of the AVL tree in edges (-1 if empty).
 
