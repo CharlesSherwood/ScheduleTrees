@@ -248,3 +248,17 @@ class AVLTreeMap:
     # ---------------------------------------------------------
 
   
+    def height(self):
+        """Return the height of the AVL tree in edges (-1 if empty).
+
+        Recomputed from the actual child links; the stored node.height
+        field used by the balancing code is deliberately not used here.
+        """
+        return self._height_recursive(self._root)
+
+    def _height_recursive(self, node):
+        if node is None:
+            return -1
+        return 1 + max(self._height_recursive(node.left),
+                       self._height_recursive(node.right))
+
